@@ -11,7 +11,7 @@ const DISTORTED = {
 
 const CONFIG = {
   clickDuration: 6,
-  pauseDuration: 1.8,
+  pauseDuration: 1.4,
   startDelay: 0.50,
   clickEasing: 'cubic-bezier(0.65, 0, 0.35, 1)',
   touchClickEasing: 'cubic-bezier(0.6, 0, 0.35, 1)',
