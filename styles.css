@@ -1,0 +1,73 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: black;
+}
+
+.image-container {
+  width: 100vw;
+  height: 100dvh;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 270vmin;
+  perspective-origin: 50% 50%;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.image-container.started {
+  cursor: default;
+}
+
+.image-container img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 3240 / 2816;
+  display: block;
+  transform-origin: 50% 50%;
+  transform: scale(1.7) rotateZ(-42deg) rotateX(85.5deg) rotateY(-4deg);
+  will-change: transform;
+}
+
+.message {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.25rem, 3vw, 1.95rem);
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  color: rgba(245, 240, 230, 0.94);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.62) 38%, rgba(0, 0, 0, 0.28) 72%);
+  transition: opacity 0.6s ease;
+}
+
+.message-small {
+  font-style: italic;
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+  margin: 0.1em 0 -0.04em;
+}
+
+.message.hidden {
+  opacity: 0;
+}
