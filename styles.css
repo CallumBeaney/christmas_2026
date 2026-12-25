@@ -29,7 +29,7 @@ body {
   opacity: 1;
 }
 
-.image-container.loaded:not(.started) {
+.image-container.ready:not(.started) {
   cursor: pointer;
 }
 
@@ -64,6 +64,16 @@ body {
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
   background: radial-gradient(circle, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.62) 38%, rgba(0, 0, 0, 0.28) 72%);
   transition: opacity 0.6s ease;
+}
+
+.message span {
+  filter: blur(8px);
+  transition: filter 0.45s ease;
+  will-change: filter;
+}
+
+.message.loaded span {
+  filter: blur(0);
 }
 
 .message-small {

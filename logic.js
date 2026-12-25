@@ -23,7 +23,7 @@ const message = document.querySelector('.message');
 
 const view = {
   distorted: true,
-  loaded: false,
+  ready: false,
   started: false,
   isAnimating: false,
   isTouch: false,
@@ -101,7 +101,7 @@ function handlePointerDown(event) {
 }
 
 function handleClick() {
-  if (!view.loaded || view.started || view.isAnimating) return;
+  if (!view.ready || view.started || view.isAnimating) return;
 
   view.started = true;
   container.classList.add('started');
@@ -141,14 +141,33 @@ function waitForImageLoad() {
   });
 }
 
+function markReady() {
+  if (view.ready) return;
+  view.ready = true;
+  container.classList.add('ready');
+}
+
 waitForImageLoad()
   .then(() => (image.decode ? image.decode().catch(() => {}) : undefined))
   .then(() => {
-    view.loaded = true;
     updatePerspective();
     if (!view.isAnimating) applyTransform(0);
     requestAnimationFrame(() => {
+      void container.offsetWidth;
       container.classList.add('loaded');
+      message.classList.add('loaded');
+
+      const onFadeIn = event => {
+        if (event.target === container && event.propertyName === 'opacity') {
+          container.removeEventListener('transitionend', onFadeIn);
+          markReady();
+        }
+      };
+      container.addEventListener('transitionend', onFadeIn);
+      setTimeout(() => {
+        container.removeEventListener('transitionend', onFadeIn);
+        markReady();
+      }, 500);
     });
   })
   .catch(() => {});
