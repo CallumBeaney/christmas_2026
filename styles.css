@@ -20,11 +20,17 @@ body {
   user-select: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  cursor: pointer;
+  cursor: default;
+  opacity: 0;
+  transition: opacity 0.45s ease;
 }
 
-.image-container.started {
-  cursor: default;
+.image-container.loaded {
+  opacity: 1;
+}
+
+.image-container.loaded:not(.started) {
+  cursor: pointer;
 }
 
 .image-container img {

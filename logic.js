@@ -10,10 +10,11 @@ const DISTORTED = {
 };
 
 const CONFIG = {
-  clickDuration: 5,
+  clickDuration: 6,
   pauseDuration: 1.8,
-  clickEasing: 'cubic-bezier(0.37, 0, 0.2, 1)',
-  touchClickEasing: 'cubic-bezier(0.22, 0.12, 0.2, 1)',
+  startDelay: 0.50,
+  clickEasing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+  touchClickEasing: 'cubic-bezier(0.6, 0, 0.35, 1)',
 };
 
 const container = document.querySelector('.image-container');
@@ -22,6 +23,7 @@ const message = document.querySelector('.message');
 
 const view = {
   distorted: true,
+  loaded: false,
   started: false,
   isAnimating: false,
   isTouch: false,
@@ -99,12 +101,15 @@ function handlePointerDown(event) {
 }
 
 function handleClick() {
-  if (view.started || view.isAnimating) return;
+  if (!view.loaded || view.started || view.isAnimating) return;
 
   view.started = true;
   container.classList.add('started');
   message.classList.add('hidden');
-  stepAnimation();
+  view.pauseTimer = setTimeout(() => {
+    view.pauseTimer = null;
+    stepAnimation();
+  }, CONFIG.startDelay * 1000);
 }
 
 function handleResize() {
@@ -126,14 +131,27 @@ image.addEventListener('transitioncancel', event => {
   }
 });
 
-const decoded = image.decode
-  ? image.decode().catch(() => {})
-  : new Promise(resolve => (image.complete ? resolve() : image.addEventListener('load', resolve, { once: true })));
+function waitForImageLoad() {
+  if (image.complete && image.naturalWidth > 0) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve, reject) => {
+    image.addEventListener('load', resolve, { once: true });
+    image.addEventListener('error', reject, { once: true });
+  });
+}
 
-decoded.then(() => {
-  updatePerspective();
-  if (!view.isAnimating) applyTransform(0);
-});
+waitForImageLoad()
+  .then(() => (image.decode ? image.decode().catch(() => {}) : undefined))
+  .then(() => {
+    view.loaded = true;
+    updatePerspective();
+    if (!view.isAnimating) applyTransform(0);
+    requestAnimationFrame(() => {
+      container.classList.add('loaded');
+    });
+  })
+  .catch(() => {});
 
 window.addEventListener('resize', handleResize);
 window.addEventListener('pointerdown', handlePointerDown);
